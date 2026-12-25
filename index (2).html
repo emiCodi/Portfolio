@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emily’s portfolio</title>
+  <style>
+    :root { --bg: #f7f9ff; --ink: #1f2a6b; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: Georgia, serif; }
+    main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem; line-height: 1.6; }
+    #intro { position: fixed; inset: 0; display: grid; place-items: center;
+             background: var(--bg); transition: opacity .8s, visibility .8s; }
+    #intro.done { opacity: 0; visibility: hidden; }
+    #intro svg { width: min(80vw, 600px); }
+    #intro path { fill: none; stroke: var(--ink); stroke-width: 5;
+                  stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+  </style>
+  <noscript><style>#intro { display: none; }</style></noscript>
+</head>
+<body>
+  <div id="intro">
+    <svg viewBox="0 0 420 200" role="img" aria-label="emily">
+      <!-- PLACEHOLDER: replace these paths with your own, in writing order -->
+      <path d="M40 115 C70 110 95 90 80 80 C65 72 50 100 60 120 C70 138 95 130 110 110 C120 95 130 80 138 85 C145 90 135 115 132 130 C140 105 160 78 170 85 C178 92 165 115 165 130 C173 105 192 78 202 85 C212 93 192 130 210 130 C222 130 235 105 245 85 C238 105 228 130 242 130 C260 130 295 70 290 45 C285 25 265 55 265 100 C265 125 270 132 282 130 C295 128 305 100 312 85 C305 110 300 130 315 128 C328 126 338 105 345 85 C335 125 320 180 300 180 C285 178 300 150 370 120"/>
+      <path d="M248 65 L251 61"/>
+    </svg>
+  </div>
+
+  <main>
+    <h1>Hi, I’m Emily</h1>
+    <p>A sentence about what you do.</p>
+    <h2>Projects</h2>
+    <p>Your first project goes here.</p>
+  </main>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const paths = [...intro.querySelectorAll('path')];
+
+    async function write() {
+      for (const path of paths) {
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = length;
+        path.style.strokeDashoffset = length;
+        path.style.visibility = 'visible';
+        await path.animate(
+          [{ strokeDashoffset: length }, { strokeDashoffset: 0 }],
+          { duration: Math.max(150, length * 2.5), fill: 'forwards' }
+        ).finished;
+      }
+      setTimeout(() => intro.classList.add('done'), 600);
+    }
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      intro.classList.add('done');
+    } else {
+      write();
+    }
+  </script>
+</body>
+</html>
