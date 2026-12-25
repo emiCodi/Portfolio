@@ -38,6 +38,7 @@
     const paths = [...intro.querySelectorAll('path')];
 
     async function write() {
+      const paths = [...intro.querySelectorAll('path')];
       for (const path of paths) {
         const length = path.getTotalLength();
         path.style.strokeDasharray = length;
@@ -54,7 +55,16 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       intro.classList.add('done');
     } else {
-      write();
+      fetch('emilyScript.svg')
+        .then(response => {
+          if (!response.ok) throw new Error('SVG not found');
+          return response.text();
+        })
+        .then(svg => {
+          intro.innerHTML = svg;
+          return write();
+        })
+        .catch(() => intro.classList.add('done'));
     }
   </script>
 </body>
